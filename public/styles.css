@@ -119,6 +119,8 @@ h1 { margin-bottom: 7px; color: #fff9ec; font: 700 clamp(25px, 3vw, 35px) "Playf
 .site-footer { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 2px 18px 22px; color: #827c70; font-size: 9px; }
 .site-footer img { width: 22px; height: 22px; object-fit: cover; border-radius: 50%; border: 1px solid #705727; }
 .site-footer .footer-divider { color: #b39343; }
+.support-link { color: #d9b85f; text-decoration: none; }
+.support-link:hover { color: #ffe28c; text-decoration: underline; }
 
 @media (max-width: 920px) {
   main { padding: 0 18px 28px; }
