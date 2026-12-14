@@ -1,4 +1,5 @@
 import Database from "better-sqlite3";
+import { randomInt } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,6 +18,7 @@ db.exec(`
     id INTEGER PRIMARY KEY,
     email TEXT NOT NULL COLLATE NOCASE UNIQUE,
     username TEXT NOT NULL COLLATE NOCASE UNIQUE,
+    account_number TEXT,
     password_salt TEXT NOT NULL,
     password_hash TEXT NOT NULL,
     chips INTEGER NOT NULL DEFAULT 0 CHECK (chips >= 0),
@@ -41,6 +43,9 @@ db.exec(`
 `);
 
 const userColumns = new Set(db.prepare("PRAGMA table_info(users)").all().map((column) => column.name));
+if (!userColumns.has("account_number")) {
+  db.exec("ALTER TABLE users ADD COLUMN account_number TEXT");
+}
 for (const [name, type] of [
   ["online_hands_played", "INTEGER NOT NULL DEFAULT 0"],
   ["online_hands_won", "INTEGER NOT NULL DEFAULT 0"],
@@ -51,26 +56,41 @@ for (const [name, type] of [
   if (!userColumns.has(name)) db.exec(`ALTER TABLE users ADD COLUMN ${name} ${type}`);
 }
 
+const accountNumberExists = db.prepare("SELECT 1 FROM users WHERE account_number = ?");
+const assignAccountNumber = db.prepare("UPDATE users SET account_number = ? WHERE id = ?");
+export function generateAccountNumber() {
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    const number = String(randomInt(1_000_000_000, 10_000_000_000));
+    if (!accountNumberExists.get(number)) return number;
+  }
+  throw new Error("Unable to allocate a unique account number.");
+}
+
+for (const user of db.prepare("SELECT id FROM users WHERE account_number IS NULL").all()) {
+  assignAccountNumber.run(generateAccountNumber(), user.id);
+}
+db.exec("CREATE UNIQUE INDEX IF NOT EXISTS users_account_number ON users(account_number)");
+
 export const statements = {
   getUserById: db.prepare(`
-    SELECT id, email, username, chips, online_hands_played, online_hands_won,
+    SELECT id, email, username, account_number, chips, online_hands_played, online_hands_won,
       online_tournaments_played, online_tournaments_won, online_prize_chips
     FROM users WHERE id = ?
   `),
   getUserForLogin: db.prepare(
-    `SELECT id, email, username, chips, password_salt, password_hash,
+    `SELECT id, email, username, account_number, chips, password_salt, password_hash,
       online_hands_played, online_hands_won, online_tournaments_played,
       online_tournaments_won, online_prize_chips
     FROM users WHERE email = ?`,
   ),
   insertUser: db.prepare(
-    "INSERT INTO users (email, username, password_salt, password_hash, created_at) VALUES (?, ?, ?, ?, ?)",
+    "INSERT INTO users (email, username, account_number, password_salt, password_hash, created_at) VALUES (?, ?, ?, ?, ?, ?)",
   ),
   insertSession: db.prepare(
     "INSERT INTO sessions (token_hash, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)",
   ),
   getSession: db.prepare(`
-    SELECT users.id, users.email, users.username, users.chips,
+    SELECT users.id, users.email, users.username, users.account_number, users.chips,
       users.online_hands_played, users.online_hands_won,
       users.online_tournaments_played, users.online_tournaments_won,
       users.online_prize_chips, sessions.expires_at

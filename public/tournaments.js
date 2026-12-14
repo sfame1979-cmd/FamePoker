@@ -1,5 +1,6 @@
 const byId = (id) => document.getElementById(id);
 const formatChips = (amount) => new Intl.NumberFormat("fr-FR").format(amount);
+const formatHandle = (username) => `@${username}`;
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
   "&": "&amp;",
   "<": "&lt;",
@@ -45,7 +46,7 @@ function renderAccount() {
   byId("auth-panel").classList.toggle("hidden", signedIn);
   byId("account-panel").classList.toggle("hidden", !signedIn);
   byId("top-user").textContent = signedIn
-    ? `Bonjour ${currentUser.username}`
+    ? `Bonjour ${formatHandle(currentUser.username)}`
     : "Jetons fictifs uniquement";
 
   if (!signedIn) {
@@ -54,7 +55,8 @@ function renderAccount() {
     return;
   }
 
-  byId("account-username").textContent = currentUser.username;
+  byId("account-username").textContent = formatHandle(currentUser.username);
+  byId("account-number").textContent = currentUser.accountNumber;
   byId("account-chips").textContent = formatChips(currentUser.chips);
   const stats = currentUser.stats;
   byId("account-rank").textContent = stats.globalRank ? `#${stats.globalRank}` : "Non classé";
@@ -98,7 +100,7 @@ function renderUpcoming() {
     : escapeHtml(tournament.status.toUpperCase());
   byId("entrant-list").innerHTML = tournament.players.length
     ? tournament.players.map((player) =>
-        `<span class="entrant-chip">${escapeHtml(player.username)}</span>`,
+        `<span class="entrant-chip">${escapeHtml(formatHandle(player.username))}</span>`,
       ).join("")
     : '<span class="muted">Les inscriptions sont ouvertes. Soyez le premier à rejoindre la table.</span>';
 }
@@ -137,7 +139,7 @@ function renderPlayers(tournament) {
       <article class="online-seat${player.isTurn ? " active" : ""}${isMe ? " me" : ""}${player.status === "eliminated" ? " eliminated" : ""}">
         <div class="online-seat-head">
           <span class="avatar${isMe ? " avatar-human" : ""}">${escapeHtml(player.username.slice(0, 1).toUpperCase())}</span>
-          <strong class="online-seat-name">${escapeHtml(player.username)}${isMe ? " (vous)" : ""}</strong>
+          <strong class="online-seat-name">${escapeHtml(formatHandle(player.username))}${isMe ? " (vous)" : ""}</strong>
           <span class="online-seat-stack">${formatChips(player.chips)}</span>
         </div>
         <div class="online-seat-meta"><span>${escapeHtml(state)}</span>${player.handName ? `<span>${escapeHtml(player.handName)}</span>` : ""}</div>
@@ -165,7 +167,7 @@ function renderActions(tournament) {
   }
   if (!me?.isTurn) {
     const actor = tournament.players.find((player) => player.isTurn);
-    target.innerHTML = `<p class="turn-hint">${actor ? `Au tour de ${escapeHtml(actor.username)}.` : "La table prépare la prochaine action."} Les actions expirent après 30 secondes.</p>`;
+    target.innerHTML = `<p class="turn-hint">${actor ? `Au tour de ${escapeHtml(formatHandle(actor.username))}.` : "La table prépare la prochaine action."} Les actions expirent après 30 secondes.</p>`;
     return;
   }
 
@@ -204,7 +206,7 @@ function renderPayouts(tournament) {
   target.innerHTML = `
     <h3>Résultats du freeroll</h3>
     ${[...tournament.payouts].sort((first, second) => first.place - second.place).map((payout) => `
-      <div class="payout-row"><span>${payout.place}. ${escapeHtml(payout.username)}</span><strong>+${formatChips(payout.amount)} jetons</strong></div>
+      <div class="payout-row"><span>${payout.place}. ${escapeHtml(formatHandle(payout.username))}</span><strong>+${formatChips(payout.amount)} jetons</strong></div>
     `).join("")}
   `;
 }
@@ -238,7 +240,7 @@ function renderLeaderboard(players) {
   target.innerHTML = players.length
     ? players.map((player) => `
         <li>
-          <span>${escapeHtml(player.username)}</span>
+          <span>${escapeHtml(formatHandle(player.username))}</span>
           <strong>${formatChips(player.prizeChips)}</strong>
           <small>${formatChips(player.tournamentsWon)} tournoi(x) gagné(s) · ${formatChips(player.handsWon)}/${formatChips(player.handsPlayed)} mains (${player.handsWinRate} %)</small>
         </li>

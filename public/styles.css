@@ -222,6 +222,9 @@ h1 { margin-bottom: 7px; color: #fff9ec; font: 700 clamp(25px, 3vw, 35px) "Playf
 .balance-card { display: flex; flex-direction: column; gap: 5px; margin-top: 14px; padding: 13px; border: 1px solid #53421f; border-radius: 7px; background: #15120d; }
 .balance-card span, .balance-card small { color: #9e947f; font-size: 9px; }
 .balance-card strong { color: var(--gold-bright); font: 700 24px "Playfair Display", Georgia, serif; }
+.account-number { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; padding: 8px 10px; border: 1px solid #302c23; border-radius: 5px; background: #11100e; }
+.account-number span { color: #918a7f; font-size: 8px; }
+.account-number strong { color: #e4d7b4; font: 600 10px "DM Sans", Arial, sans-serif; letter-spacing: .08em; }
 .account-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 11px; }
 .account-stats div { display: flex; flex-direction: column; gap: 4px; padding: 8px; border: 1px solid #302c23; border-radius: 5px; background: #11100e; }
 .account-stats span { color: #918a7f; font-size: 8px; }

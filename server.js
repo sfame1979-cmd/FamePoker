@@ -4,7 +4,7 @@ import { promisify } from "node:util";
 import { readFile } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { db, readTournament, saveTournament, statements } from "./server/db.js";
+import { db, generateAccountNumber, readTournament, saveTournament, statements } from "./server/db.js";
 import {
   act,
   createTournament,
@@ -42,6 +42,7 @@ function publicUser(user) {
     id: user.id,
     email: user.email,
     username: user.username,
+    accountNumber: user.account_number,
     chips: user.chips,
     stats: {
       globalRank: rank,
@@ -214,13 +215,14 @@ function tick() {
 
 function validateCredentials(body) {
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-  const username = typeof body.username === "string" ? body.username.trim() : "";
+  const identifier = typeof body.username === "string" ? body.username.trim() : "";
+  const username = identifier.startsWith("@") ? identifier.slice(1) : identifier;
   const password = typeof body.password === "string" ? body.password : "";
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     throw Object.assign(new Error("Saisissez une adresse e-mail valide."), { status: 400 });
   }
   if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) {
-    throw Object.assign(new Error("Le pseudo doit contenir 3 à 20 lettres, chiffres ou caractères _."), { status: 400 });
+    throw Object.assign(new Error("L’identifiant @ doit contenir 3 à 20 lettres, chiffres ou caractères _."), { status: 400 });
   }
   if (password.length < 12 || Buffer.byteLength(password, "utf8") > 128) {
     throw Object.assign(new Error("Le mot de passe doit contenir au moins 12 caractères."), { status: 400 });
@@ -245,11 +247,13 @@ async function handleApi(request, response, url) {
     const { email, username, password } = validateCredentials(body);
     const salt = randomBytes(16);
     const passwordHash = await scrypt(password, salt, 64);
+    const accountNumber = generateAccountNumber();
     let result;
     try {
       result = statements.insertUser.run(
         email,
         username,
+        accountNumber,
         salt.toString("hex"),
         Buffer.from(passwordHash).toString("hex"),
         Date.now(),

@@ -112,8 +112,8 @@
             <form id="register-form" class="auth-form hidden">
               <label for="register-email">Adresse e-mail</label>
               <input id="register-email" name="email" type="email" autocomplete="email" maxlength="254" required>
-              <label for="register-username">Pseudo (3 à 20 caractères)</label>
-              <input id="register-username" name="username" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required>
+              <label for="register-username">Identifiant @ (3 à 20 caractères)</label>
+              <input id="register-username" name="username" autocomplete="username" placeholder="@SteveFame" minlength="3" maxlength="21" pattern="@?[A-Za-z0-9_]{3,20}" required>
               <label for="register-password">Mot de passe (12 caractères minimum)</label>
               <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
               <button class="action-button primary auth-submit" type="submit">Créer mon compte</button>
@@ -123,10 +123,11 @@
           </section>
           <section id="account-panel" class="side-panel account-panel hidden">
             <div class="panel-heading">
-              <div><p class="eyebrow">JOUEUR CONNECTÉ</p><h2 id="account-username">Joueur</h2></div>
+              <div><p class="eyebrow">JOUEUR CONNECTÉ</p><h2 id="account-username">@Joueur</h2></div>
               <button id="logout-button" class="text-button" type="button">Déconnexion</button>
             </div>
             <div class="balance-card"><span>Votre solde de jeu</span><strong id="account-chips">0</strong><small>jetons fictifs · sans valeur monétaire</small></div>
+            <div class="account-number"><span>Numéro de compte</span><strong id="account-number">Attribué à la création</strong></div>
             <div class="account-stats">
               <div><span>Rang mondial</span><strong id="account-rank">—</strong></div>
               <div><span>Freerolls joués</span><strong id="account-tournaments">0</strong></div>

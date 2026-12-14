@@ -19,7 +19,7 @@ npm test
 
 ## Comptes et freerolls
 
-Créez un compte avec une adresse e-mail, un pseudo unique de 3 à 20 caractères et un mot de passe de 12 caractères minimum. Les mots de passe sont hachés avec scrypt ; les sessions sont stockées sous forme de hash et envoyées dans un cookie HttpOnly SameSite.
+Créez un compte avec une adresse e-mail, un identifiant unique de 3 à 20 caractères (avec ou sans `@`) et un mot de passe de 12 caractères minimum. Le serveur attribue automatiquement à chaque compte un numéro unique à 10 chiffres. Les mots de passe sont hachés avec scrypt ; les sessions sont stockées sous forme de hash et envoyées dans un cookie HttpOnly SameSite.
 
 Le prochain freeroll commence à l'heure UTC affichée dans le lobby. Il se lance automatiquement avec au moins deux participants, accepte jusqu'à neuf joueurs et utilise des tapis de 10 000 jetons, des blindes qui augmentent toutes les cinq minutes et un délai d'action de 30 secondes. Le prize pool fictif est partagé entre les trois premières places (50/30/20) ou entre les deux premières places (70/30) si deux joueurs participent. Les gains sont crédités au solde de jeu des comptes.
 
