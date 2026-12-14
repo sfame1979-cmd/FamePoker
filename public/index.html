@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#090909">
-    <meta name="description" content="Jouez au Texas Hold'em en solo contre des joueurs virtuels, avec Fame Hold'em Poker.">
-    <title>Fame Hold'em Poker — Mode Solo</title>
+    <meta name="description" content="Participez gratuitement aux freerolls Texas Hold'em Fame Poker, avec un million de jetons fictifs garanti chaque heure.">
+    <title>Fame Hold'em Poker — Freerolls horaires</title>
     <link rel="icon" type="image/webp" href="/assets/fame-poker-logo.webp">
     <link rel="preload" as="image" href="/assets/fame-poker-logo.webp">
     <link rel="stylesheet" href="/styles.css">
-    <script type="module" src="/app.js"></script>
+    <script type="module" src="/tournaments.js"></script>
   </head>
   <body>
     <header class="topbar">
@@ -17,83 +17,153 @@
         <img src="/assets/fame-poker-logo.webp" alt="Logo officiel Fame Hold'em Poker">
         <span><strong>FAME</strong><small>HOLD'EM POKER</small></span>
       </a>
-      <div class="topbar-meta">
-        <span class="mode-pill"><i></i> MODE SOLO</span>
-        <span class="virtual-note">Jetons fictifs uniquement</span>
-      </div>
+      <nav class="topbar-meta">
+        <span class="mode-pill"><i></i> FREEROLLS</span>
+        <a class="text-button solo-link" href="/solo.html">Jouer en solo</a>
+        <span id="top-user" class="virtual-note">Jetons fictifs uniquement</span>
+      </nav>
     </header>
 
-    <main>
-      <section class="intro" aria-labelledby="page-title">
-        <img src="/assets/fame-poker-logo.webp" alt="" class="intro-mark">
-        <div>
-          <p class="eyebrow">LE POKER, À VOTRE RYTHME</p>
-          <h1 id="page-title">La table est à vous.</h1>
-          <p class="intro-copy">Affrontez trois joueurs virtuels au Texas Hold'em. Pas d'attente, pas d'argent réel : juste le plaisir du jeu.</p>
+    <main class="tournament-main">
+      <section class="tournament-hero">
+        <img class="hero-logo" src="/assets/fame-poker-logo.webp" alt="">
+        <div class="hero-copy">
+          <p class="eyebrow">UN NOUVEAU DÉFI AU DÉBUT DE CHAQUE HEURE</p>
+          <h1>Le freeroll Fame.</h1>
+          <p>Rejoignez une table de Texas Hold'em avec de vrais joueurs. Inscription gratuite, jeu fair-play et prix en jetons fictifs.</p>
         </div>
-        <div class="table-info">
-          <span>BLINDES</span>
-          <strong>10 <b>/</b> 20</strong>
-          <small>Table de 4 joueurs</small>
+        <div class="guarantee-card">
+          <span>PRIZE POOL GARANTI</span>
+          <strong>1 000 000</strong>
+          <small>jetons fictifs · chaque heure</small>
         </div>
       </section>
 
-      <section class="game-layout" aria-label="Table de poker">
-        <div class="table-wrap">
-          <div class="table-rail">
-            <div class="poker-table" id="poker-table">
-              <div class="felt-texture"></div>
-              <div class="table-center">
-                <div class="table-brand"><img src="/assets/fame-poker-logo.webp" alt="Fame Hold'em Poker"></div>
-                <div class="pot-display"><span>POT</span><strong id="pot">0</strong><small>jetons</small></div>
-                <div class="board" id="board" aria-label="Cartes communes"></div>
-                <p class="game-message" id="message" aria-live="polite"></p>
+      <section class="tournament-columns">
+        <div class="lobby-column">
+          <article class="tournament-card">
+            <div class="tournament-card-head">
+              <div>
+                <p class="eyebrow">PROCHAIN FREEROLL · HEURE UTC</p>
+                <h2 id="tournament-title">Chargement du tournoi…</h2>
               </div>
-              <div class="seat seat-top-left" id="seat-2"></div>
-              <div class="seat seat-top-right" id="seat-3"></div>
-              <div class="seat seat-bottom-left" id="seat-1"></div>
-              <div class="seat seat-bottom-right" id="seat-0"></div>
+              <span class="live-badge" id="tournament-status"><i></i> INSCRIPTIONS</span>
             </div>
-          </div>
-          <div class="table-footer">
-            <span><i class="status-dot"></i><span id="hand-label">Prêt à jouer</span></span>
-            <button class="text-button" id="new-game">Nouvelle partie</button>
-          </div>
+            <div class="countdown-block">
+              <span id="countdown-label">Départ dans</span>
+              <strong id="countdown">--:--:--</strong>
+            </div>
+            <div class="tournament-stats">
+              <div><span>Entrée</span><strong>Gratuite</strong></div>
+              <div><span>Joueurs inscrits</span><strong id="entry-count">0 / 9</strong></div>
+              <div><span>Tapis de départ</span><strong>10 000</strong></div>
+            </div>
+            <div class="register-row">
+              <button id="register-button" class="action-button primary register-button" disabled>Inscription au freeroll</button>
+              <p id="register-note" class="register-note">Créez un compte ou connectez-vous pour vous inscrire.</p>
+            </div>
+            <div class="entrant-list">
+              <h3>Joueurs inscrits</h3>
+              <div id="entrant-list" class="entrant-chips"><span class="muted">Les inscriptions sont ouvertes.</span></div>
+            </div>
+          </article>
+
+          <section id="table-panel" class="online-table-panel hidden" aria-live="polite">
+            <div class="online-table-heading">
+              <div><p class="eyebrow">VOTRE TOURNOI</p><h2 id="online-table-title">Table du freeroll</h2></div>
+              <a class="text-button" href="/solo.html">Essayer le mode solo</a>
+            </div>
+            <div class="online-felt">
+              <div class="table-summary">
+                <span id="hand-label">En attente</span>
+                <span>Blindes <strong id="blind-label">10 / 20</strong></span>
+              </div>
+              <div id="online-players" class="online-players"></div>
+              <div class="online-center">
+                <span class="pot-label">POT</span>
+                <strong id="online-pot">0</strong>
+                <div id="online-board" class="board"></div>
+                <p id="online-message" class="game-message" aria-live="polite"></p>
+              </div>
+            </div>
+            <div id="online-actions" class="online-actions"></div>
+            <div id="payout-list" class="payout-list"></div>
+          </section>
         </div>
 
-        <aside class="side-panel">
-          <div class="panel-heading">
-            <div>
-              <p class="eyebrow">VOTRE SIÈGE</p>
-              <h2>À vous de jouer</h2>
+        <aside class="account-column">
+          <section id="auth-panel" class="side-panel auth-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">VOTRE COMPTE</p><h2 id="auth-title">Bienvenue</h2></div>
+              <span class="seat-number">♠</span>
             </div>
-            <span class="seat-number">01</span>
-          </div>
-          <div class="player-summary">
-            <span class="avatar avatar-human">F</span>
-            <span><strong>Vous</strong><small id="player-state">En attente</small></span>
-            <strong class="summary-chips" id="player-chips">1 000</strong>
-          </div>
-          <div class="action-area" id="actions"></div>
-          <div class="round-info">
-            <div><span>Manche</span><strong id="hand-number">0</strong></div>
-            <div><span>Blinde actuelle</span><strong>10 / 20</strong></div>
-          </div>
-          <div class="how-to-play">
-            <h3>Comment jouer</h3>
-            <p>Associez vos deux cartes aux cinq cartes communes pour former la meilleure main de cinq cartes.</p>
-            <div class="action-key"><span>Suivre</span><span>Égaler la mise</span></div>
-            <div class="action-key"><span>Relancer</span><span>Augmenter la mise</span></div>
-          </div>
-          <p class="fair-play"><span>♧</span> Jeu de divertissement · Aucun argent réel</p>
+            <p class="auth-intro">Connectez-vous pour réserver votre siège au prochain freeroll.</p>
+            <div class="auth-switch">
+              <button type="button" class="auth-tab active" data-form="login">Connexion</button>
+              <button type="button" class="auth-tab" data-form="register">Créer un compte</button>
+            </div>
+            <form id="login-form" class="auth-form">
+              <label for="login-email">Adresse e-mail</label>
+              <input id="login-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+              <label for="login-password">Mot de passe</label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+              <button class="action-button primary auth-submit" type="submit">Se connecter</button>
+            </form>
+            <form id="register-form" class="auth-form hidden">
+              <label for="register-email">Adresse e-mail</label>
+              <input id="register-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+              <label for="register-username">Pseudo (3 à 20 caractères)</label>
+              <input id="register-username" name="username" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required>
+              <label for="register-password">Mot de passe (12 caractères minimum)</label>
+              <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+              <button class="action-button primary auth-submit" type="submit">Créer mon compte</button>
+            </form>
+            <p id="auth-error" class="form-message" role="status"></p>
+            <p class="account-note">Les comptes sont enregistrés sur ce serveur. L’adresse e-mail n’est pas encore vérifiée.</p>
+          </section>
+          <section id="account-panel" class="side-panel account-panel hidden">
+            <div class="panel-heading">
+              <div><p class="eyebrow">JOUEUR CONNECTÉ</p><h2 id="account-username">Joueur</h2></div>
+              <button id="logout-button" class="text-button" type="button">Déconnexion</button>
+            </div>
+            <div class="balance-card"><span>Votre solde de jeu</span><strong id="account-chips">0</strong><small>jetons fictifs · sans valeur monétaire</small></div>
+            <div class="account-stats">
+              <div><span>Rang mondial</span><strong id="account-rank">—</strong></div>
+              <div><span>Freerolls joués</span><strong id="account-tournaments">0</strong></div>
+              <div><span>Freerolls gagnés</span><strong id="account-tournament-wins">0</strong></div>
+              <div><span>Mains en ligne</span><strong id="account-hands">0</strong></div>
+              <div><span>Mains remportées</span><strong id="account-hand-wins">0</strong></div>
+              <div><span>Réussite des mains</span><strong id="account-win-rate">0 %</strong></div>
+              <div><span>Gains de freeroll</span><strong id="account-prizes">0</strong></div>
+            </div>
+            <p class="account-note">Seules les statistiques des freerolls en ligne avec de vrais joueurs sont comptées. Le mode solo et ses bots sont exclus.</p>
+          </section>
+
+          <section class="side-panel prize-panel">
+            <p class="eyebrow">RÉPARTITION DU PRIZE POOL</p>
+            <h2>Un million de jetons.</h2>
+            <div class="prize-row"><span><i class="place place-first">1</i> 1re place</span><strong>500 000</strong></div>
+            <div class="prize-row"><span><i class="place place-second">2</i> 2e place</span><strong>300 000</strong></div>
+            <div class="prize-row"><span><i class="place place-third">3</i> 3e place</span><strong>200 000</strong></div>
+            <p class="account-note">Si deux joueurs participent, le prize pool est réparti 700 000 / 300 000. Les prix sont crédités en jetons fictifs.</p>
+          </section>
+
+          <section class="side-panel leaderboard-panel">
+            <p class="eyebrow">CLASSEMENT</p>
+            <h2>Classement mondial</h2>
+            <ol id="leaderboard" class="leaderboard"><li class="muted">Chargement…</li></ol>
+            <p class="account-note">Classé par gains cumulés des freerolls en ligne. Les parties solo ne comptent pas.</p>
+          </section>
         </aside>
       </section>
+      <p class="site-disclaimer">Freeroll gratuit · Aucun dépôt, retrait, argent réel ou prix en espèces. Les tournois démarrent à l’heure UTC prévue dès que deux joueurs au minimum sont inscrits. Maximum 9 joueurs par table.</p>
     </main>
+
     <footer class="site-footer">
       <img src="/assets/fame-poker-logo.webp" alt="">
       <span>Fame Hold'em Poker</span>
       <span class="footer-divider">·</span>
-      <span>Jouez responsablement. Réservé au divertissement.</span>
+      <span>Jeu de divertissement uniquement.</span>
       <a class="support-link" href="mailto:Famesoftwaresupport@gmail.com">Assistance · Famesoftwaresupport@gmail.com</a>
     </footer>
   </body>
