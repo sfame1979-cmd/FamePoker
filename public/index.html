@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090909">
+    <meta name="description" content="Jouez au Texas Hold'em en solo contre des joueurs virtuels, avec Fame Hold'em Poker.">
+    <title>Fame Hold'em Poker — Mode Solo</title>
+    <link rel="icon" type="image/webp" href="/assets/fame-poker-logo.webp">
+    <link rel="preload" as="image" href="/assets/fame-poker-logo.webp">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Fame Hold'em Poker, accueil">
+        <img src="/assets/fame-poker-logo.webp" alt="Logo officiel Fame Hold'em Poker">
+        <span><strong>FAME</strong><small>HOLD'EM POKER</small></span>
+      </a>
+      <div class="topbar-meta">
+        <span class="mode-pill"><i></i> MODE SOLO</span>
+        <span class="virtual-note">Jetons fictifs uniquement</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <img src="/assets/fame-poker-logo.webp" alt="" class="intro-mark">
+        <div>
+          <p class="eyebrow">LE POKER, À VOTRE RYTHME</p>
+          <h1 id="page-title">La table est à vous.</h1>
+          <p class="intro-copy">Affrontez trois joueurs virtuels au Texas Hold'em. Pas d'attente, pas d'argent réel : juste le plaisir du jeu.</p>
+        </div>
+        <div class="table-info">
+          <span>BLINDES</span>
+          <strong>10 <b>/</b> 20</strong>
+          <small>Table de 4 joueurs</small>
+        </div>
+      </section>
+
+      <section class="game-layout" aria-label="Table de poker">
+        <div class="table-wrap">
+          <div class="table-rail">
+            <div class="poker-table" id="poker-table">
+              <div class="felt-texture"></div>
+              <div class="table-center">
+                <div class="table-brand"><img src="/assets/fame-poker-logo.webp" alt="Fame Hold'em Poker"></div>
+                <div class="pot-display"><span>POT</span><strong id="pot">0</strong><small>jetons</small></div>
+                <div class="board" id="board" aria-label="Cartes communes"></div>
+                <p class="game-message" id="message" aria-live="polite"></p>
+              </div>
+              <div class="seat seat-top-left" id="seat-2"></div>
+              <div class="seat seat-top-right" id="seat-3"></div>
+              <div class="seat seat-bottom-left" id="seat-1"></div>
+              <div class="seat seat-bottom-right" id="seat-0"></div>
+            </div>
+          </div>
+          <div class="table-footer">
+            <span><i class="status-dot"></i><span id="hand-label">Prêt à jouer</span></span>
+            <button class="text-button" id="new-game">Nouvelle partie</button>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">VOTRE SIÈGE</p>
+              <h2>À vous de jouer</h2>
+            </div>
+            <span class="seat-number">01</span>
+          </div>
+          <div class="player-summary">
+            <span class="avatar avatar-human">F</span>
+            <span><strong>Vous</strong><small id="player-state">En attente</small></span>
+            <strong class="summary-chips" id="player-chips">1 000</strong>
+          </div>
+          <div class="action-area" id="actions"></div>
+          <div class="round-info">
+            <div><span>Manche</span><strong id="hand-number">0</strong></div>
+            <div><span>Blinde actuelle</span><strong>10 / 20</strong></div>
+          </div>
+          <div class="how-to-play">
+            <h3>Comment jouer</h3>
+            <p>Associez vos deux cartes aux cinq cartes communes pour former la meilleure main de cinq cartes.</p>
+            <div class="action-key"><span>Suivre</span><span>Égaler la mise</span></div>
+            <div class="action-key"><span>Relancer</span><span>Augmenter la mise</span></div>
+          </div>
+          <p class="fair-play"><span>♧</span> Jeu de divertissement · Aucun argent réel</p>
+        </aside>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <img src="/assets/fame-poker-logo.webp" alt="">
+      <span>Fame Hold'em Poker</span>
+      <span class="footer-divider">·</span>
+      <span>Jouez responsablement. Réservé au divertissement.</span>
+    </footer>
+  </body>
+</html>
